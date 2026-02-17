@@ -129,7 +129,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run Trivy (table output for logs)
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.34.0
         with:
           image-ref: ${{ inputs.registry }}/${{ inputs.image_name }}@${{ needs.build.outputs.digest }}
           format: 'table'
@@ -138,7 +138,7 @@ jobs:
           ignore-unfixed: true
 
       - name: Run Trivy (SARIF for GitHub Security)
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.34.0
         with:
           image-ref: ${{ inputs.registry }}/${{ inputs.image_name }}@${{ needs.build.outputs.digest }}
           format: 'sarif'
